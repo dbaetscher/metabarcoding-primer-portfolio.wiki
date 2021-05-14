@@ -21,7 +21,7 @@ Make this a script that can be run across all samples:
 
 seqtk sample -s100 {i}.fq 10000 > {i}.fq
 
-OR... just use an existing script:
+OR... just use an existing script (which takes, as input, the gzipped files):
 
 ./downsample.sh for example from https://github.com/Clinical-Genomics/downsampling
 
@@ -31,13 +31,44 @@ Usage:
 
     ./downsample.sh [-2] indir outdir reads [total reads]
 
-Test case:
+Test case, from the workdir/
 
     ./downsample_gunzip.sh small_test small_output 100000
+
+
+There's an issue in that code somewhere, such that it doesn't produce output files with the same wildcard structure as the input files.
+Time to go bug-hunting.
+
+Actually, even more bizarre, it seems this is the intended behavior. 
+
+    "The output file name will be the first file name in the input directory matched with above mentioned patterns."
+
+So maybe I need to modify the script more heavily if what I actually want are individual downsampled output files for each input file.
+
+    ./downsample_gunzip_outfile.sh small_test small_output 100000
+
 
 Full data:
 
     ./downsample_gunzip.sh trimmed trimmed_downsampled 100000
+
+
+
+## New approach
+
+simple script to just do what I want.
+
+But, because it zips and unzips files, it kinda chokes on the whole dataset.
+
+So, subsetting by locus?
+
+Test using aquaF2 to see how long it takes: beginning at 1332 done by 1339. Not terrible. Just keep track...
+
+the command is consistent:
+
+    ./quick_downsample_seqtk.sh subsampled 100000 100
+
+
 
 
 
