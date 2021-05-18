@@ -71,6 +71,54 @@ the command is consistent:
 
 
 
+Okay, more details:
+
+To begin the session (and get seqtk to work):
+
+    source ~/.bash_profile
+
+Working directory:
+
+    /Volumes/Passport_5T_2021/workdir/trimmed/locus_downsampling
+
+with the downsampled files in:
+
+    /Volumes/Passport_5T_2021/workdir/trimmed/locus_downsampling/downsampled
+
+
+primers to downsample:
+aquaF3
+fishminiA
+fishcoilbc
+18Sn4
+plankCOI
+18SSSU3
+mifish
+shark474
+minibar
+aquaF2
+short28S
+cep
+nsCOIF0
+sharkCOImini
+ceph16S
+16SH1
+crust16S
+
+
+And the samples needed:
+FRP
+VRP
+
+
+
+Now the goal is to push those files over to Nina's server to run our pipeline for re-analysis.
+
+
+Also, reframe the dual purposes of identifying the best set of teleost-specific primers as well as determining how many additional taxon-specific primers (for elasmobranchs, crustaceans, and cephalopods) are needed to identify those species in our reference DNA pool.
+
+
+
 
 
 
